@@ -16,6 +16,7 @@ let bottomObserver    = null;     // (미사용 — 하위 호환 유지)
 let isLoadingNext     = false;
 let isLoadingPrev     = false;
 let popupScrollCheck    = null;   // 팝업 무한스크롤 scroll 핸들러 참조 (cleanup용)
+let popupIntentAbort    = null;   // 맨 위에서 '위로' 입력(휠·터치·키) 리스너 정리용 AbortController
 let activePopupScrollEl = null;   // 현재 열린 팝업 스크롤 컨테이너
 let popupScrollHandler  = null;   // 팝업 goTop 스크롤 이벤트 핸들러 참조
 let navTrackHandler     = null;   // 팝업 nav 활성 카드 추적 scroll 핸들러
@@ -484,6 +485,8 @@ function closeCardPopup() {
   if (popupScrollCheck) {
     scrollWrap.removeEventListener('scroll', popupScrollCheck);
     popupScrollCheck = null;
+    popupIntentAbort?.abort();
+    popupIntentAbort = null;
   }
   if (navTrackHandler) {
     scrollWrap.removeEventListener('scroll', navTrackHandler);
@@ -660,6 +663,8 @@ async function onNavItemClick(cardIndex) {
     if (popupScrollCheck) {
       scrollWrap.removeEventListener('scroll', popupScrollCheck);
       popupScrollCheck = null;
+      popupIntentAbort?.abort();
+      popupIntentAbort = null;
     }
     if (navTrackHandler) {
       scrollWrap.removeEventListener('scroll', navTrackHandler);
@@ -855,14 +860,7 @@ function setupPopupInfiniteScroll() {
     lastTop = top;
 
     // ── 이전 카드: prevEnabled 이후, 위로 스크롤 + 상단 EDGE_PX 이내 ──
-    if (prevEnabled && scrolledUp && top < EDGE_PX && !isLoadingPrev) {
-      const first = popupIndices[0];
-      if (first > 0) {
-        isLoadingPrev = true;
-        await appendCardBlock(first - 1, 'start');
-        isLoadingPrev = false;
-      }
-    }
+    if (prevEnabled && scrolledUp && top < EDGE_PX) await loadPrev();
 
     // ── 다음 카드: 하단 EDGE_PX 이내 (방향 무관) ──
     const remaining = scrollWrap.scrollHeight - top - scrollWrap.clientHeight;
@@ -875,6 +873,39 @@ function setupPopupInfiniteScroll() {
       }
     }
   }
+
+  async function loadPrev() {
+    if (isLoadingPrev) return;
+    const first = popupIndices[0];
+    if (!(first > 0)) return;
+    isLoadingPrev = true;
+    try { await appendCardBlock(first - 1, 'start'); }
+    finally { isLoadingPrev = false; }
+  }
+
+  // ── 맨 위에서 사용자가 '위로' 입력한 경우 (2026-12-13) ──
+  // scrollTop 이 0 이면 더 올라갈 수 없어 scroll 이벤트가 나지 않으므로, 상세 화면에서
+  // 뒤쪽 카드를 바로 연 뒤 위로 올리면 이전 카드가 영영 로드되지 않았다.
+  // 휠·터치·키 입력은 브라우저가 아닌 사용자의 의도이므로 prevEnabled 없이 바로 로드한다.
+  function onUserScrollUp() {
+    if (scrollWrap.scrollTop < EDGE_PX) {
+      prevEnabled = true;
+      loadPrev();
+    }
+  }
+  popupIntentAbort?.abort();
+  popupIntentAbort = new AbortController();
+  const signal = popupIntentAbort.signal;
+  scrollWrap.addEventListener('wheel', e => { if (e.deltaY < 0) onUserScrollUp(); }, { passive: true, signal });
+  let touchY = null;
+  scrollWrap.addEventListener('touchstart', e => { touchY = e.touches[0]?.clientY ?? null; }, { passive: true, signal });
+  scrollWrap.addEventListener('touchmove', e => {
+    const y = e.touches[0]?.clientY;
+    if (touchY != null && y != null && y - touchY > 8) onUserScrollUp();   // 손가락을 아래로 = 위로 스크롤
+  }, { passive: true, signal });
+  document.addEventListener('keydown', e => {
+    if (['ArrowUp', 'PageUp', 'Home'].includes(e.key)) onUserScrollUp();
+  }, { signal });
 
   // 기존 리스너 정리
   if (popupScrollCheck) {

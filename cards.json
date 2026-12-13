@@ -43,11 +43,6 @@
       "type": "B"
     },
     {
-      "id": "02_custom_page",
-      "title": "커스텀 페이지 (Type A)",
-      "type": "A"
-    },
-    {
       "id": "008_portfoliosite",
       "title": "DIY 포트폴리오 사이트를 만들다",
       "type": "M",
