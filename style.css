@@ -750,6 +750,65 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   pointer-events: none;
 }
 
+/* ── 읽기 위치 인디케이터 (CTI) — 현재 카드 썸네일 위 진행 채움 + 재생 막대 ── */
+.popup-nav-item { position: relative; }
+.popup-nav-item img { -webkit-user-drag: none; user-select: none; }   /* 이미지 기본 드래그가 끌기 이동을 끊지 않게 */
+.popup-nav-item.has-progress { touch-action: pan-y; }                  /* 현재 카드에서만 가로 끌기 = 위치 이동 */
+.nav-progress {
+  position: absolute;
+  inset: 0;
+  border-radius: 4px;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s var(--ease);
+}
+.popup-nav-item.has-progress .nav-progress { opacity: 1; }
+.popup-nav-item.has-progress { cursor: ew-resize; }
+.nav-progress-fill {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.42);           /* 아직 안 읽은 부분을 어둡게 → 읽은 부분이 밝게 보임 */
+  transform-origin: right center;
+  transform: scaleX(calc(1 - var(--read, 0)));
+}
+.nav-cti {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--read, 0) * 100%);
+  width: 2px;
+  margin-left: -1px;
+  /* 점선 세로선 (4px 선 + 3px 간격) */
+  background: repeating-linear-gradient(to bottom, var(--accent) 0 4px, transparent 4px 7px);
+  filter: drop-shadow(0 0 3px rgba(190, 255, 0, 0.8));
+}
+.nav-cti::before {                            /* 영상 편집기 CTI 머리 */
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 50%;
+  width: 8px;
+  height: 6px;
+  transform: translateX(-50%);
+  background: var(--accent);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+.popup-nav-item.seeking .nav-cti { width: 3px; margin-left: -1.5px; }
+/* 현재 카드를 90% 넘게 읽으면 다음 카드 썸네일이 "곧 이어짐" 신호 */
+.popup-nav-item.nav-next-hint:not(.active) {
+  opacity: 0.85;
+  border-color: rgba(190, 255, 0, 0.45);
+  animation: navNextHint 1.4s ease-in-out infinite;
+}
+@keyframes navNextHint {
+  0%, 100% { border-color: rgba(190, 255, 0, 0.25); }
+  50%      { border-color: rgba(190, 255, 0, 0.75); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .popup-nav-item.nav-next-hint:not(.active) { animation: none; }
+}
+
 /* 썸네일: 비활성은 작게, 활성은 크게 */
 .popup-nav-thumb {
   position: relative;

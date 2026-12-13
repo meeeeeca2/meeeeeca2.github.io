@@ -517,8 +517,16 @@ function initPopupNav() {
       <div class="popup-nav-thumb" id="nav-thumb-${i}">
         <span class="popup-nav-thumb-placeholder">◻</span>
       </div>
+      <span class="nav-progress" aria-hidden="true">
+        <span class="nav-progress-fill"></span>
+        <span class="nav-cti"></span>
+      </span>
     `;
-    item.addEventListener('click', () => onNavItemClick(i));
+    item.addEventListener('click', e => {
+      if (navSeekSuppressClick) { navSeekSuppressClick = false; e.preventDefault(); return; }
+      onNavItemClick(i);
+    });
+    setupNavSeek(item, i);
     track.appendChild(item);
 
     // 썸네일 비동기 로딩 (카드 타입별 다른 소스 — cards.json thumb / content.json / 폴더)
@@ -563,7 +571,77 @@ function updateNavActive(cardIndex) {
   }
 }
 
-/** 팝업 스크롤에 따라 활성 카드를 자동 감지해 nav 업데이트 */
+/* ── 읽기 위치 인디케이터 (CTI, 2026-12-13) ──
+   상단 네비의 현재 카드 썸네일 위에 영상 편집기 재생 막대처럼 "이 카드의 어디쯤을 읽는지" 표시.
+   - 읽는 기준선 = 화면 위에서 35% 지점 (현재 카드 판정과 같은 기준)
+   - 진행률 = 카드 블록 안에서 기준선의 위치. 마지막 카드는 스크롤 끝 = 100%
+   - 90% 이상이면 다음 카드 썸네일에 "곧 이어짐" 힌트
+   - 현재 카드 썸네일을 누르거나 좌우로 끌면 그 위치로 이동 */
+const NAV_READ_LINE = 0.35;
+let navSeekSuppressClick = false;
+
+function getCardReadProgress(scrollWrap, block) {
+  const readLine = scrollWrap.scrollTop + scrollWrap.clientHeight * NAV_READ_LINE;
+  const p = (readLine - block.offsetTop) / Math.max(1, block.offsetHeight);
+  const atBottom = scrollWrap.scrollHeight - scrollWrap.scrollTop - scrollWrap.clientHeight < 2;
+  if (atBottom && !block.nextElementSibling) return 1;
+  return clamp01(p);
+}
+
+function updateNavProgress(activeIdx, progress) {
+  const track = document.getElementById('cardNavTrack');
+  if (!track) return;
+  track.querySelectorAll('.popup-nav-item').forEach(item => {
+    const idx = parseInt(item.dataset.navIndex);
+    const isActive = idx === activeIdx;
+    item.classList.toggle('has-progress', isActive);
+    item.classList.toggle('nav-next-hint', idx === activeIdx + 1 && progress >= 0.9);
+    if (isActive) item.style.setProperty('--read', progress.toFixed(4));
+    else item.style.removeProperty('--read');
+  });
+}
+
+/** 현재 카드 썸네일을 누르거나 끌어서 카드 안의 위치로 이동 */
+function setupNavSeek(item, cardIndex) {
+  let dragging = false, moved = false, startX = 0;
+
+  function seekTo(clientX) {
+    const scrollWrap = document.getElementById('cardPopupScroll');
+    const block = document.querySelector(`.card-block[data-card-index="${cardIndex}"]`);
+    if (!scrollWrap || !block) return;
+    const r = item.getBoundingClientRect();
+    const p = clamp01((clientX - r.left) / Math.max(1, r.width));
+    if (window._navScrollRafId) { cancelAnimationFrame(window._navScrollRafId); window._navScrollRafId = null; }
+    scrollWrap.scrollTop = block.offsetTop + p * block.offsetHeight - scrollWrap.clientHeight * NAV_READ_LINE;
+  }
+
+  item.addEventListener('dragstart', e => e.preventDefault());
+  item.addEventListener('pointerdown', e => {
+    if (!item.classList.contains('active') || e.button !== 0) return;
+    e.preventDefault();
+    dragging = true; moved = false; startX = e.clientX;
+    item.setPointerCapture(e.pointerId);
+    item.classList.add('seeking');
+  });
+  item.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    if (!moved && Math.abs(e.clientX - startX) < 3) return;
+    moved = true;
+    seekTo(e.clientX);
+  });
+  const end = e => {
+    if (!dragging) return;
+    dragging = false;
+    item.classList.remove('seeking');
+    seekTo(e.clientX);              // 짧게 누른 경우도 그 위치로 이동
+    navSeekSuppressClick = true;    // 뒤따르는 click(카드 맨 위로 이동)은 무시
+    setTimeout(() => { navSeekSuppressClick = false; }, 0);
+  };
+  item.addEventListener('pointerup', end);
+  item.addEventListener('pointercancel', () => { dragging = false; item.classList.remove('seeking'); });
+}
+
+/** 팝업 스크롤에 따라 활성 카드를 자동 감지해 nav 업데이트 + 읽기 위치 표시 */
 function setupNavScrollTracking(scrollWrap) {
   const blocksEl = document.getElementById('cardPopupBlocks');
 
@@ -572,24 +650,35 @@ function setupNavScrollTracking(scrollWrap) {
     scrollWrap.removeEventListener('scroll', navTrackHandler);
   }
 
-  navTrackHandler = () => {
+  let lastActive = null, pending = false;
+  function measure() {
+    pending = false;
     const blocks = blocksEl.querySelectorAll('.card-block');
     if (!blocks.length) return;
 
     // 뷰포트 상단에서 35% 지점에 걸쳐있는 카드를 '현재 카드'로 판단
-    const mid = scrollWrap.scrollTop + scrollWrap.clientHeight * 0.35;
-    let activeIdx = parseInt(blocks[0].dataset.cardIndex);
-
+    const mid = scrollWrap.scrollTop + scrollWrap.clientHeight * NAV_READ_LINE;
+    let activeBlock = blocks[0];
     blocks.forEach(block => {
-      if (block.offsetTop <= mid) {
-        activeIdx = parseInt(block.dataset.cardIndex);
-      }
+      if (block.offsetTop <= mid) activeBlock = block;
     });
+    const activeIdx = parseInt(activeBlock.dataset.cardIndex);
 
-    updateNavActive(activeIdx);
+    if (activeIdx !== lastActive) {   // 트랙 자동 스크롤은 카드가 바뀔 때만
+      lastActive = activeIdx;
+      updateNavActive(activeIdx);
+    }
+    updateNavProgress(activeIdx, getCardReadProgress(scrollWrap, activeBlock));
+  }
+
+  navTrackHandler = () => {
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(measure);
   };
 
   scrollWrap.addEventListener('scroll', navTrackHandler, { passive: true });
+  navTrackHandler();
 }
 
 /** nav 아이템 클릭 처리 */
