@@ -13,16 +13,6 @@
   ],
   "cards": [
     {
-      "id": "010_img_test_B",
-      "title": "이미지 및 컬럼 테스트 2",
-      "type": "M",
-      "thumb": "images/1779799365944.png",
-      "tags": [
-        "테스트"
-      ],
-      "description": "한줄설명 테스트"
-    },
-    {
       "id": "001_screenflow",
       "title": "스크린 플로우를 잘 그립니다",
       "type": "B"
@@ -62,33 +52,6 @@
       "title": "DIY 포트폴리오 사이트를 만들다",
       "type": "M",
       "thumb": "images/1779431423953.png"
-    },
-    {
-      "id": "009_del_test",
-      "title": "test",
-      "type": "M",
-      "thumb": "images/1779579156758.jpeg"
-    },
-    {
-      "id": "010_img_test",
-      "title": "이미지 테스트",
-      "type": "M",
-      "thumb": "images/1779625238120.png",
-      "tags": [
-        "테스트"
-      ],
-      "description": "한줄설명 테스트"
-    },
-    {
-      "id": "011_back_test",
-      "title": "test",
-      "type": "M",
-      "thumb": "images/1779871489758.png"
-    },
-    {
-      "id": "012_test_nwod",
-      "title": "nwod test",
-      "type": "M"
     },
     {
       "id": "013_agent_chatroom_mcp_project",
