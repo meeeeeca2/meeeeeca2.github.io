@@ -1,0 +1,40 @@
+/* 디자인 좌표계 안의 레이어 스타일과 0–100% 재생 거리 */
+:root { --intro-scroll-distance: 1800px; }
+
+.intro-scene-canvas {
+  position: absolute;
+  overflow: hidden;
+  transform-origin: top left;
+}
+
+.obj-el { position: absolute; }
+
+.obj-text {
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow: hidden;
+}
+
+.obj-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+}
+
+.obj-shape {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 4px;
+  box-sizing: border-box;
+}
+
+.shape-inner-text {
+  width: 100%;
+  white-space: pre-wrap;
+  word-break: break-word;
+  pointer-events: none;
+}

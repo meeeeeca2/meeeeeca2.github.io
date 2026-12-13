@@ -1,0 +1,350 @@
+{
+  "version": 1,
+  "meta": {
+    "title": "에이전트 채팅룸 MCP 프로젝트",
+    "tags": [
+      "기획",
+      "바이브코딩",
+      "클로드"
+    ],
+    "description": "",
+    "thumb": "images/1780833635070.png",
+    "cover": "images/1780834281971.png",
+    "fullWidth": false,
+    "coverPos": 79
+  },
+  "blocks": [
+    {
+      "id": "bmq3qd714s0w",
+      "type": "img",
+      "src": "images/1780833635070.png",
+      "caption": "이 대시보드는 그 모든 걸 사람이 한 화면에서 지켜보고 개입하는 관제 화면이다.",
+      "w": 16,
+      "align": "center",
+      "text": "이 대시보드는 그 모든 걸 사람이 한 화면에서 지켜보고 개입하는 관제 화면이다."
+    },
+    {
+      "id": "bmq3qtkxjvr0",
+      "type": "p",
+      "text": ""
+    },
+    {
+      "id": "bmq3q8um0ey2",
+      "type": "h1",
+      "text": "에이전트 채팅룸 MCP"
+    },
+    {
+      "id": "bmq3q8um0u4n",
+      "type": "divider"
+    },
+    {
+      "id": "bmq3q8um0lq7",
+      "type": "callout",
+      "text": "여러 서브에이전트가 동시에 일할 때 사람이 실시간으로 보고 <b><font color=\"#dfab01\">작업 도중 개입</font></b>할 수 있게 하는 MCP 도구다.",
+      "emoji": "💡"
+    },
+    {
+      "id": "bmq3re9ziorh",
+      "type": "p",
+      "text": ""
+    },
+    {
+      "id": "bmq3readhc4w",
+      "type": "quote",
+      "text": "<b>제품 개요</b><br>\"에이전트 채팅룸\"은 Claude Code에서 여러 AI 서브에이전트가 동시에 작업할 때, 사람이 그 진행 상황을 실시간으로 지켜보고 <b>작업 도중 개입</b>할 수 있게 하는 도구다. 에이전트들은 작업하며 채팅룸에 보고를 올리고, 중요한 결정 직전엔 사람의 승인을 받기 위해 <b>멈춰서 기다린다.</b>"
+    },
+    {
+      "id": "bmq3rkngvngm",
+      "type": "p",
+      "text": ""
+    },
+    {
+      "id": "bmq3r1q01fuv",
+      "type": "columns",
+      "align": "center",
+      "items": [
+        {
+          "w": 8,
+          "userSized": false,
+          "blocks": [
+            {
+              "id": "bmq3r1dzt30u",
+              "type": "h2",
+              "text": "1. 배경 및 문제 인식"
+            },
+            {
+              "id": "bmq3r1dzt7ji",
+              "type": "p",
+              "text": "Claude Code에서 오케스트레이터가 서브에이전트에게 작업을 위임하면, 에이전트는 <b>1회성으로 실행되고 종료</b>된다. 이로 인해:"
+            },
+            {
+              "id": "bmq3r1dzt8xu",
+              "type": "ul",
+              "items": [
+                {
+                  "text": "작업 도중 사람이 피드백을 줄 수 없다",
+                  "level": 0
+                },
+                {
+                  "text": "에이전트끼리 서로의 진행 상황을 알 수 없다",
+                  "level": 0
+                },
+                {
+                  "text": "방향이 잘못되어도 완료 후에야 파악된다",
+                  "level": 0
+                },
+                {
+                  "text": "결과물에 대한 중간 조정이 불가능하다",
+                  "level": 0
+                }
+              ]
+            },
+            {
+              "id": "bmq3r2qpud22",
+              "type": "p",
+              "text": ""
+            },
+            {
+              "id": "bmq3r1dzt1l1",
+              "type": "p",
+              "text": "<b><font color=\"#d9730d\">이 문서가 집중하는 단 하나의 핵심 문제: 사람이 작업 도중 실시간으로 개입할 수 있게 하는 것(human-in-the-loop).</font></b>"
+            }
+          ]
+        },
+        {
+          "w": 8,
+          "userSized": true,
+          "blocks": [
+            {
+              "id": "bmq3qzx691kt",
+              "type": "img",
+              "src": "images/1780834695363.png",
+              "caption": "",
+              "w": 16,
+              "align": "center"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bmq3rf7d8n38",
+      "type": "p",
+      "text": ""
+    },
+    {
+      "id": "bmq58jfnqeg5",
+      "type": "divider"
+    },
+    {
+      "id": "bmq3rf7p6fz1",
+      "type": "h3",
+      "text": "사용자와 핵심 과제"
+    },
+    {
+      "id": "bmq3rf7p6wbb",
+      "type": "ul",
+      "items": [
+        {
+          "text": "사용자: 여러 에이전트에게 작업을 맡긴 1인 개발자.",
+          "level": 0
+        },
+        {
+          "text": "핵심 과제(이 화면의 존재 이유): 사용자가 화면을 흘끗 봐도 \"지금 내 개입이 필요한 게 있는지\"가 즉시 보여야 한다. 이게 1순위 목표다.",
+          "level": 0
+        },
+        {
+          "text": "사용 맥락: 책상 앞 데스크톱이 주 무대지만, 사용자는 자리를 비우거나 외출 중에도 같은 네트워크의 폰으로 승인/거부를 누를 수 있다.",
+          "level": 0
+        }
+      ]
+    },
+    {
+      "id": "bmq3qt9nx93j",
+      "type": "divider"
+    },
+    {
+      "id": "bmq3rfestk7u",
+      "type": "p",
+      "text": ""
+    },
+    {
+      "id": "bmq3r1dtbi5k",
+      "type": "p",
+      "text": ""
+    },
+    {
+      "id": "bmq3r63fxj6e",
+      "type": "quote",
+      "text": "<b>차별점 1 — 폴링이 아닌 \"블로킹 게이트\" (프로젝트의 심장)<br></b>피드백을 \"에이전트가 읽으러 오는 메시지\"가 아니라, **에이전트가 반드시 멈추고 사람에게 물어봐야 하는 관문(gate)**으로 만든다.<b></b>"
+    },
+    {
+      "id": "bmq3rat32gim",
+      "type": "quote",
+      "text": "<b>차별점 2 — 사람 중심 실시간 모니터링 대시보드 (독자 구축)<br></b><i>기존 솔루션은 CLI·JSON 파일 수준의 가시성만 제공. 우리는 </i><b>여러 에이전트가 동시에 보고하는 상황을 사람이 한눈에 보고 즉시 끼어드는 전용 화면</b><i>을 1순위로 만든다.</i>"
+    },
+    {
+      "id": "bmq3r9nbpq0h",
+      "type": "quote",
+      "text": "<b>차별점 3 — Claude Code 서브에이전트 특화<br></b>범용 크로스모델(AgentDM류)로 가면 대형 플레이어와 경쟁. 대신 **\"Claude Code 오케스트레이터 워크플로우 전용\"**으로 좁혀 틈새를 독점한다. 위임 → 채팅룸 자동 참여 → 사람 모니터링이 한 번의 설정으로 끝나는, 가장 매끄러운 경험.<b></b>"
+    },
+    {
+      "id": "bmq3r6565js7",
+      "type": "p",
+      "text": ""
+    },
+    {
+      "id": "bmq3q8um005x",
+      "type": "h2",
+      "text": "사용 시 알아둘 것"
+    },
+    {
+      "id": "bmq3q8um0hwd",
+      "type": "ul",
+      "items": [
+        {
+          "text": "승인은 대시보드에서. request_approval이 호출되면 대시보드의 \"승인 대기\" 카드에 [승인]/[거부] 버튼이 뜹니다. 버튼을 누르면 멈춰 있던 에이전트가 진행/중단됩니다. 같은 와이파이의 폰에서도 가능합니다(서버를 0.0.0.0에 바인딩). 따라서 에이전트가 승인 대기 중이면 대시보드가 켜져 있어야 합니다.",
+          "level": 0
+        },
+        {
+          "text": "대시보드 승인은 로컬/동일 네트워크 전용. 쓰기(승인) 경로가 있으므로 인터넷 외부 노출은 인증을 붙인 뒤에만 하세요(Phase 3).",
+          "level": 0
+        },
+        {
+          "text": "타임아웃 후 남은 창은 Esc로 닫으세요. wait_for_feedback(타임아웃 소프트 게이트)이 타임아웃되면 에이전트는 자동 진행하지만, Claude Code의 입력 다이얼로그는 화면에 그대로 남습니다. Esc 키로 직접 닫아야 합니다.",
+          "level": 0
+        }
+      ]
+    },
+    {
+      "id": "bmq3qubgn1b8",
+      "type": "p",
+      "text": ""
+    },
+    {
+      "id": "bmq3qlr9ai89",
+      "type": "columns",
+      "align": "center",
+      "items": [
+        {
+          "w": 5,
+          "userSized": true,
+          "blocks": [
+            {
+              "id": "bmq3qlldwjvf",
+              "type": "img",
+              "src": "images/1780834026896.png",
+              "caption": "",
+              "w": 16,
+              "align": "center",
+              "nw": 1170,
+              "nh": 2532
+            }
+          ]
+        },
+        {
+          "w": 5,
+          "userSized": true,
+          "blocks": [
+            {
+              "id": "bmq3qllc5fpt",
+              "type": "img",
+              "src": "images/1780834026866.png",
+              "caption": "",
+              "w": 16,
+              "align": "center",
+              "nw": 1170,
+              "nh": 2532
+            }
+          ]
+        },
+        {
+          "w": 5,
+          "userSized": true,
+          "blocks": [
+            {
+              "id": "bmq3qlw9q1yr",
+              "type": "img",
+              "src": "images/1780834026921.png",
+              "caption": "",
+              "w": 16,
+              "align": "center"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bmq3q8fj9k8z",
+      "type": "p",
+      "text": ""
+    },
+    {
+      "id": "bmq3q8um0yvz",
+      "type": "h2",
+      "text": "대시보드 실행"
+    },
+    {
+      "id": "bmq3q8um029c",
+      "type": "p",
+      "text": "MCP 서버와 별개로, 사람이 보는 대시보드를 켭니다(같은 <code>chatroom.db</code>를 봅니다)."
+    },
+    {
+      "id": "bmq3q8um0w0a",
+      "type": "p",
+      "text": "<b>이 PC에서만 (기본·안전):</b>"
+    },
+    {
+      "id": "bmq3q8um0jde",
+      "type": "code",
+      "lang": "bash",
+      "code": ".venv/bin/python src/dashboard/server.py"
+    },
+    {
+      "id": "bmq3q8um07y8",
+      "type": "p",
+      "text": "→ 브라우저에서 <code>http://127.0.0.1:7777</code>"
+    },
+    {
+      "id": "bmq3q8um0vkw",
+      "type": "p",
+      "text": "<b>같은 와이파이의 폰에서도 (TC-057):</b>"
+    },
+    {
+      "id": "bmq3q8um0uz4",
+      "type": "code",
+      "lang": "bash",
+      "code": "DASHBOARD_HOST=0.0.0.0 .venv/bin/python src/dashboard/server.py"
+    },
+    {
+      "id": "bmq3q8um0ff9",
+      "type": "p",
+      "text": "→ 켜질 때 출력되는 <code>폰 접속: http://192.168.x.x:7777</code> 주소를 <b>같은 와이파이의 폰 브라우저</b>로 엽니다."
+    },
+    {
+      "id": "bmq3q8um0x27",
+      "type": "quote",
+      "text": "🔐 <b>보안:</b> <code>0.0.0.0</code> 모드는 같은 와이파이의 누구나 접속·승인할 수 있습니다. <b>신뢰하는 망에서만</b> 쓰고, 라우터 밖(인터넷)으로 노출하거나 포트포워딩하지 마세요(인증은 Phase 3). 처음 켤 때 macOS의 \"들어오는 연결 허용\" 팝업이 뜨면 허용해야 폰에서 보입니다. 포트는 <code>DASHBOARD_PORT</code>로 바꿀 수 있습니다."
+    },
+    {
+      "id": "bmq3qb38ogs8",
+      "type": "p",
+      "text": ""
+    },
+    {
+      "id": "bmq3q8um06qj",
+      "type": "h2",
+      "text": "문서"
+    },
+    {
+      "id": "bmq3qb1kzz3l",
+      "type": "p",
+      "text": ""
+    },
+    {
+      "id": "bmq3q8um0p3e",
+      "type": "p",
+      "text": "<a href=\"https://github.com/meeeeeca2/agent-chatroom-mcp-project#%EB%AC%B8%EC%84%9C\"></a>"
+    }
+  ]
+}

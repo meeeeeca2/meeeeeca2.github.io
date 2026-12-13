@@ -27,6 +27,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   initScrollUI();
   initIntroScroll();
   initCardsParallax();
+  initExportedIntro();
   await loadAndRenderCards();
   initCardPopup();
   initResumePopup();
@@ -191,6 +192,7 @@ function initIntroScroll() {
   }
 
   function update() {
+    if (section.classList.contains('has-intro-scene')) return;
     const usable   = section.offsetHeight - window.innerHeight;
     const progress = clamp01((window.scrollY - section.offsetTop) / usable);
 
@@ -246,6 +248,76 @@ function initIntroScroll() {
   requestAnimationFrame(update);
 }
 
+/** 에디터에서 내보낸 장면이 준비되면 첫 화면의 스크롤 구간을 바꾼다. */
+async function initExportedIntro() {
+  const section = document.getElementById('intro');
+  const view = document.getElementById('portfolioIntroScene');
+  const canvas = document.getElementById('portfolioIntroCanvas');
+  const sceneUrl = new URL(INTRO_DIR + '/intro.json', document.baseURI);
+  let scene;
+  try {
+    const response = await fetch(sceneUrl);
+    if (!response.ok) return;
+    scene = await response.json();
+  } catch {
+    return;
+  }
+  if (scene?.version !== 1 || !Array.isArray(scene.objects)) return;
+  const { width, height, bg } = scene.canvas || {};
+  if (!Number.isFinite(width) || width <= 0 || !Number.isFinite(height) || height <= 0) return;
+  const objects = scene.objects.filter(object =>
+    object && ['text', 'image', 'shape'].includes(object.type) &&
+    [object.x, object.y, object.z].every(Number.isFinite));
+  if (!objects.length) return;
+
+  // 에디터가 내보내는 내장 이미지와 같은 사이트의 정적 이미지 경로를 사용한다.
+  function imageSource(source) {
+    if (typeof source !== 'string' || !source) return '';
+    if (/^data:image\/[a-z0-9.+-]+[;,]/i.test(source)) return source;
+    try {
+      const url = new URL(source, document.baseURI);
+      return /^https?:$/.test(url.protocol) && url.origin === location.origin ? url.href : '';
+    } catch {
+      return '';
+    }
+  }
+
+  const player = IntroScene.mount(canvas, { ...scene, objects }, imageSource);
+  view.style.backgroundColor = bg;
+  section.classList.toggle('intro-scene-animated', player.animated);
+  section.classList.add('has-intro-scene');
+  document.getElementById('siteHeader').classList.add('intro-scene-header');
+  view.hidden = false;
+  const cards = document.getElementById('cards');
+  cards.style.removeProperty('transform');
+  cards.style.removeProperty('opacity');
+
+  const sticky = document.getElementById('introSticky');
+  const cue = document.getElementById('introCue');
+  let scrollRange = 0;
+  function update() {
+    const top = section.getBoundingClientRect().top;
+    player.seek(scrollRange > 0 ? -top / scrollRange * 100 : 0);
+    cue.classList.toggle('hidden', top < -80);
+  }
+  function resize() {
+    player.fit(view, 16);
+    scrollRange = section.offsetHeight - sticky.offsetHeight;
+    update();
+  }
+  let pending = false;
+  window.addEventListener('scroll', () => {
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(() => {
+      pending = false;
+      update();
+    });
+  }, { passive: true });
+  new ResizeObserver(resize).observe(view);
+  resize();
+}
+
 /* ─────────────────────────────────────────
    애니메이션 유틸 (인트로 전용)
 ───────────────────────────────────────── */
@@ -283,6 +355,7 @@ function initCardsParallax() {
   const cardsSection = document.getElementById('cards');
 
   function update() {
+    if (introSection.classList.contains('has-intro-scene')) return;
     const vh          = window.innerHeight;
     const introTop    = introSection.offsetTop;
     const introH      = introSection.offsetHeight;   // 280vh
@@ -709,8 +782,13 @@ async function loadCardBlockBody(card, cardIndex, blockEl) {
           const existing = cardBlock.querySelector('.card-block-cover');
           if (existing) existing.remove();
         }
+        // E9: coverHeight(px) / coverPos(세로 초점 %) 인라인 반영 (기본값이면 미설정 → style.css 기본)
+        const ch = content.meta.coverHeight;
+        const cp = content.meta.coverPos;
+        const wrapStyle = (ch && ch !== 220) ? ` style="height:${Number(ch)}px"` : '';
+        const imgStyle  = (cp != null && cp !== 50) ? ` style="object-position:50% ${Number(cp)}%"` : '';
         bodyEl.insertAdjacentHTML('beforebegin',
-          `<div class="card-block-cover"><img src="${CARD_DIR}/${card.id}/${escapeHtml(content.meta.cover)}" alt="" loading="lazy" decoding="async"></div>`
+          `<div class="card-block-cover"${wrapStyle}><img src="${CARD_DIR}/${card.id}/${escapeHtml(content.meta.cover)}"${imgStyle} alt="" loading="lazy" decoding="async"></div>`
         );
       }
       // 모바일 / touch device — 이미지 캡션 hybrid 동작 (B12~B14)

@@ -60,7 +60,8 @@
     {
       "id": "008_portfoliosite",
       "title": "DIY 포트폴리오 사이트를 만들다",
-      "type": "M"
+      "type": "M",
+      "thumb": "images/1779431423953.png"
     },
     {
       "id": "009_del_test",
@@ -83,6 +84,22 @@
       "title": "test",
       "type": "M",
       "thumb": "images/1779871489758.png"
+    },
+    {
+      "id": "012_test_nwod",
+      "title": "nwod test",
+      "type": "M"
+    },
+    {
+      "id": "013_agent_chatroom_mcp_project",
+      "title": "에이전트 채팅룸 MCP 프로젝트",
+      "type": "M",
+      "thumb": "images/1780833635070.png",
+      "tags": [
+        "기획",
+        "바이브코딩",
+        "클로드"
+      ]
     }
   ]
 }

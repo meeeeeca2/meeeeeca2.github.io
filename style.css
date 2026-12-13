@@ -123,6 +123,52 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   background: #eeeeee;
 }
 
+.intro-section.has-intro-scene {
+  height: auto;
+}
+
+.intro-section.has-intro-scene.intro-scene-animated {
+  height: calc(100dvh + var(--intro-scroll-distance));
+}
+
+.has-intro-scene .intro-sticky {
+  height: 100dvh;
+}
+
+.has-intro-scene .intro-slide,
+.has-intro-scene .intro-dots,
+.has-intro-scene .intro-sticky::after {
+  display: none;
+}
+
+.intro-scene {
+  position: absolute;
+  inset: 58px 0 0;
+}
+
+.has-intro-scene .intro-sticky,
+.site-header.intro-scene-header {
+  background: #111418;
+}
+
+.site-header.intro-scene-header .header-brand,
+.has-intro-scene .intro-cue {
+  color: var(--text);
+}
+
+.has-intro-scene .intro-cue {
+  bottom: 16px;
+  padding: 6px 12px;
+  border-radius: 16px;
+  background: rgb(17 20 24 / 88%);
+  pointer-events: none;
+}
+
+.has-intro-scene .intro-cue-arrow {
+  height: 14px;
+  background: linear-gradient(to bottom, currentColor, transparent);
+}
+
 /* 주변부 비네팅 — 밝은 배경에 맞춰 매우 연하게 */
 .intro-sticky::after {
   content: '';
@@ -1004,23 +1050,25 @@ body.popup-open {
 .m-h1:empty, .m-h2:empty { min-height: 1.3em; }
 .m-h3:empty { min-height: 1.4em; }
 .m-quote:empty { min-height: 1.8em; }
-.m-columns .m-h1 { padding-left: 6px; padding-right: 6px; }
-.m-columns .m-h2 { padding-left: 6px; padding-right: 6px; }
-.m-columns .m-h3 { padding-left: 6px; padding-right: 6px; }
-.m-columns .m-p { padding-left: 6px; padding-right: 6px; }
+/* 20260607edited by meeeeeca 에디터와 시각 일치를 위해 수정 */
+.m-columns .m-h1 { padding-left: 2px; padding-right: 2px; }
+.m-columns .m-h2 { padding-left: 2px; padding-right: 2px; }
+.m-columns .m-h3 { padding-left: 2px; padding-right: 2px; }
+.m-columns .m-p { padding-left: 2px; padding-right: 2px; }
 /* 인라인 bold: 에디터 .ed-text b/strong → 700 규칙과 일치 (UA 기본값 의존 제거) */
 .m-h1 b, .m-h1 strong, .m-h2 b, .m-h2 strong, .m-h3 b, .m-h3 strong,
 .m-p b, .m-p strong, .m-quote b, .m-quote strong,
 .m-callout-text b, .m-callout-text strong { font-weight: 700; }
+/* ── 인용구 ── 20260607edited by meeeeeca 에디터와 시각 일치를 위해 margin 좌우 2px으로 수정 */
 .m-quote {
-  margin: 12px 0;
+  margin: 12px 2px;
   padding: 6px 16px;
   border-left: 3px solid var(--accent, #beff00);
   color: var(--text-muted, #aaa);
   font-style: italic;
 }
 
-/* ── 콜아웃 ── */
+/* ── 콜아웃 ── 20260607edited by meeeeeca 에디터와 시각 일치를 위해 margin 좌우 2px으로 수정 */
 .m-callout {
   display: flex;
   gap: 12px;
@@ -1028,7 +1076,7 @@ body.popup-open {
   background: rgba(255,255,255,.05);
   border: 1px solid rgba(255,255,255,.08);
   border-radius: 6px;
-  margin: 10px 0;
+  margin: 10px 2px;
 }
 .m-callout-emoji { flex-shrink: 0; font-size: 20px; line-height: 1.4; }
 .m-callout-text  { flex: 1; }
@@ -1083,7 +1131,7 @@ body.popup-open {
 
 /* 복사 버튼 */
 .m-code-wrap { position: relative; }
-.m-code-wrap .m-code { margin: 10px 0; }
+.m-code-wrap .m-code { margin: 10px 2px; } /* 20260607edited by meeeeeca 에디터와 시각 일치를 위해 margin 좌우 2px으로 수정 */
 .m-code-copy {
   position: absolute;
   top: 8px;

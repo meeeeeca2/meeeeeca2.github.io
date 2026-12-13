@@ -5,7 +5,8 @@
     "tags": [],
     "description": "",
     "thumb": "images/1779431423953.png",
-    "fullWidth": false
+    "fullWidth": false,
+    "cover": "images/1780924820589.jpg"
   },
   "blocks": [
     {
@@ -63,8 +64,138 @@
       "nh": 2704
     },
     {
+      "id": "bmq597bz87l9",
+      "type": "p",
+      "text": ""
+    },
+    {
+      "id": "bmq597agd0yg",
+      "type": "p",
+      "text": ""
+    },
+    {
+      "id": "bmq58oevzjl3",
+      "type": "quote",
+      "text": "시작은 단순하게 \"인트로만 좀 인터랙티브 하게 고도화 하고 끝내지 머~\" 였었다."
+    },
+    {
       "id": "bmpgjpevjfw4",
       "type": "divider"
+    },
+    {
+      "id": "bmq5971ye7g9",
+      "type": "columns",
+      "align": "center",
+      "items": [
+        {
+          "w": 8,
+          "userSized": false,
+          "blocks": [
+            {
+              "id": "bmq58of6vnna",
+              "type": "h2",
+              "text": "그러나 정신을 차리고 보니&nbsp;"
+            },
+            {
+              "id": "bmq598ztsgf0",
+              "type": "p",
+              "text": "코드 플랜 사용량 한계에 시달리고 있었고, 어느덧 중간에 큰일날까봐 생전 알지도 못하는 클로드 스킬을 만들어 하네스를 꾸미고는, 클로드와 상의하여 워크플로우를 만드는 지경까지 가게 되었다."
+            },
+            {
+              "id": "bmq58v625hxf",
+              "type": "p",
+              "text": "덕분에 Backlog로 무엇을 해왔는지 무엇을 해야하는지를 기록하고, /resume 으로 이전 세션(=채팅)의 대화 맥락을 이어갈 수 있도록 스킬을 만들고, 나의 수고를 덜어줄 서브에이전트를 통한 QA 시스템을 만들고, 미친듯이 빠져나가는 토큰 사용량을 줄이고자 '오케스트레이션'을 통한 위임 전략을 클로드한테 계속 강요를 하고, 생전 처음 사용해보는 github에 push를 하며, 다음 작업 위임을 위한 /wrap-up 스킬을 만들고, 한번 데차게 코드 사고가 나서 백업의 중요성을 느끼며 스냅샷 과정을 추가하고, 그래도 줄줄 빠져나가는 토큰에 위기감을 느껴 서브에이전트의 폭주를 막고자 '에이전트 채팅룸 MCP 프로젝트(공개예정)'를 만드는 지경까지 가버렸다.",
+              "bgColor": "rgba(173,26,114,.25)"
+            }
+          ]
+        },
+        {
+          "w": 8,
+          "userSized": false,
+          "blocks": [
+            {
+              "id": "bmq599vwr9up",
+              "type": "p",
+              "text": ""
+            },
+            {
+              "id": "bmq59a2v1gz5",
+              "type": "p",
+              "text": ""
+            },
+            {
+              "id": "bmq58rv6l8ig",
+              "type": "img",
+              "src": "images/1780925018814.png",
+              "caption": "",
+              "w": 16,
+              "align": "center"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bmq58qlgcdzf",
+      "type": "p",
+      "text": ""
+    },
+    {
+      "id": "bmq58ofc8hmi",
+      "type": "h1",
+      "text": "가볍게 시작한 포폴 프로젝트, \"에디터를 품다\""
+    },
+    {
+      "id": "bmq59cnf7pia",
+      "type": "img",
+      "src": "images/1780925988529.png",
+      "caption": "",
+      "w": 16,
+      "align": "center"
+    },
+    {
+      "id": "bmq59afpg0ay",
+      "type": "p",
+      "text": ""
+    },
+    {
+      "id": "bmq59afva0rw",
+      "type": "quote",
+      "text": "<font color=\"#dfab01\"><b>\"아~ 포폴 유지관리가 가능했으면 좋겠는데~ 🙃\"</b></font>",
+      "textColor": "#D9730D"
+    },
+    {
+      "id": "bmq59d41i3ek",
+      "type": "callout",
+      "text": "그렇다. 어쩌다 보니 나는 노션을 만들고 있었다.",
+      "emoji": "🔥"
+    },
+    {
+      "id": "bmq59ag0pghb",
+      "type": "p",
+      "text": "배보다 배꼽이 커져버렸다. 지금 이대로라면 이거 에디터 돈주고 팔아야 할 듯 하다.<br>개인 포트폴리오 사이트를 만들고 싶은 사람들이라면 군침이 싹 돌거 같다.<br>그 정도로 미친듯이 마크다운 에디터를 만들고 있었다."
+    },
+    {
+      "id": "bmq59i6ql76z",
+      "type": "p",
+      "text": "포트폴리오 순서를 자유롭게 바꿀 수 있고, 이미지만으로 포트폴리오를 채울 수 있으며, 지금 보는 것과 같이 노션처럼 컨텐츠를 뽑아낼수도 있다."
+    },
+    {
+      "id": "bmq59qi5wtye",
+      "type": "p",
+      "text": "<i><font color=\"#dfab01\">가장 매력적인것은 github에 올리면 무려 꽁짜 반 영구적인 개인 포트폴리오 사이트가 생긴다는 거다.</font></i>",
+      "textColor": "#E03E3E",
+      "bgColor": "rgba(105,64,165,.25)"
+    },
+    {
+      "id": "bmq59i6x7q93",
+      "type": "p",
+      "text": ""
+    },
+    {
+      "id": "bmq59i7287ip",
+      "type": "p",
+      "text": ""
     }
   ]
 }

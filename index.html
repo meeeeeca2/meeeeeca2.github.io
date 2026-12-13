@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="vendor/highlight-github-dark.css">
+  <link rel="stylesheet" href="intro/scene.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -26,6 +27,9 @@
   <!-- ───────────── INTRO ───────────── -->
   <section id="intro" class="intro-section">
     <div class="intro-sticky" id="introSticky">
+      <div class="intro-scene" id="portfolioIntroScene" hidden>
+        <div class="intro-scene-canvas" id="portfolioIntroCanvas"></div>
+      </div>
 
       <!-- ── 슬라이드 1: 안녕하세요 + Position 도넛차트 ── -->
       <div class="intro-slide" id="introSlide0">
@@ -175,6 +179,7 @@
 
   <script src="vendor/highlight.min.js"></script>
   <script src="render-shared.js"></script>
-  <script src="script.js?v=9"></script>
+  <script src="intro/scene-renderer.js"></script>
+  <script src="script.js?v=10"></script>
 </body>
 </html>

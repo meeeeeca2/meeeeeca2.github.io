@@ -1,0 +1,713 @@
+{
+  "version": 1,
+  "canvas": {
+    "bg": "#eeeeee",
+    "width": 1280,
+    "height": 720
+  },
+  "objects": [
+    {
+      "id": "greeting",
+      "type": "text",
+      "x": 115,
+      "y": 161,
+      "w": 1050,
+      "z": 1,
+      "rotation": 0,
+      "opacity": 1,
+      "groupId": "g-greeting",
+      "scroll": {
+        "version": 1,
+        "keyframes": [
+          {
+            "at": 0,
+            "x": 0,
+            "y": 0,
+            "rotation": 0,
+            "opacity": 1
+          },
+          {
+            "at": 8,
+            "x": 0,
+            "y": 0,
+            "rotation": 0,
+            "opacity": 1
+          },
+          {
+            "at": 20,
+            "x": 0,
+            "y": 0,
+            "rotation": 0,
+            "opacity": 0
+          }
+        ]
+      },
+      "text": "안녕하세요",
+      "style": {
+        "fontFamily": "Noto Sans KR",
+        "fontSize": 72,
+        "fontWeight": 900,
+        "fontStyle": "normal",
+        "textDecoration": "none",
+        "color": "#111111",
+        "lineHeight": 1.18,
+        "letterSpacing": -2.16,
+        "textAlign": "left"
+      }
+    },
+    {
+      "id": "name",
+      "type": "text",
+      "x": 115,
+      "y": 253,
+      "w": 1050,
+      "z": 2,
+      "rotation": 0,
+      "opacity": 1,
+      "groupId": "g-greeting",
+      "scroll": {
+        "version": 1,
+        "keyframes": [
+          {
+            "at": 0,
+            "x": 0,
+            "y": 0,
+            "rotation": 0,
+            "opacity": 1
+          },
+          {
+            "at": 8,
+            "x": 0,
+            "y": 0,
+            "rotation": 0,
+            "opacity": 1
+          },
+          {
+            "at": 20,
+            "x": 0,
+            "y": 0,
+            "rotation": 0,
+            "opacity": 0
+          }
+        ]
+      },
+      "text": "저는 정영섭 이고요",
+      "style": {
+        "fontFamily": "Noto Sans KR",
+        "fontSize": 72,
+        "fontWeight": 900,
+        "fontStyle": "normal",
+        "textDecoration": "none",
+        "color": "#111111",
+        "lineHeight": 1.18,
+        "letterSpacing": -2.16,
+        "textAlign": "left"
+      }
+    },
+    {
+      "id": "position-ring",
+      "type": "image",
+      "x": 435,
+      "y": 357,
+      "w": 166,
+      "z": 3,
+      "rotation": 0,
+      "opacity": 1,
+      "groupId": "g-position",
+      "scroll": {
+        "version": 1,
+        "keyframes": [
+          {
+            "at": 0,
+            "x": 0,
+            "y": 0,
+            "rotation": 0,
+            "opacity": 1
+          },
+          {
+            "at": 8,
+            "x": 0,
+            "y": 0,
+            "rotation": 0,
+            "opacity": 1
+          },
+          {
+            "at": 20,
+            "x": 0,
+            "y": 0,
+            "rotation": 0,
+            "opacity": 0
+          }
+        ]
+      },
+      "h": 166,
+      "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20200%22%20fill%3D%22none%22%20stroke-width%3D%2220%22%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%22100%22%20r%3D%2266%22%20stroke%3D%22%23dedede%22%2F%3E%3Cg%20transform%3D%22rotate%28-90%20100%20100%29%22%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%22100%22%20r%3D%2266%22%20stroke%3D%22%23f5c542%22%20opacity%3D%22.38%22%20stroke-dasharray%3D%2241.47%20373.22%22%20stroke-dashoffset%3D%22-373.22%22%2F%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%22100%22%20r%3D%2266%22%20stroke%3D%22%23f08a20%22%20stroke-dasharray%3D%22165.88%20248.81%22%20stroke-dashoffset%3D%22-207.35%22%2F%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%22100%22%20r%3D%2266%22%20stroke%3D%22%23f5c542%22%20stroke-dasharray%3D%22207.35%20207.34%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E",
+      "alt": "Position 비율을 나타낸 도넛 차트"
+    },
+    {
+      "id": "position-title",
+      "type": "text",
+      "x": 459,
+      "y": 431,
+      "w": 118,
+      "z": 4,
+      "rotation": 0,
+      "opacity": 1,
+      "groupId": "g-position",
+      "scroll": {
+        "version": 1,
+        "keyframes": [
+          {
+            "at": 0,
+            "x": 0,
+            "y": 0,
+            "rotation": 0,
+            "opacity": 1
+          },
+          {
+            "at": 8,
+            "x": 0,
+            "y": 0,
+            "rotation": 0,
+            "opacity": 1
+          },
+          {
+            "at": 20,
+            "x": 0,
+            "y": 0,
+            "rotation": 0,
+            "opacity": 0
+          }
+        ]
+      },
+      "text": "Position",
+      "style": {
+        "fontFamily": "Noto Sans KR",
+        "fontSize": 13,
+        "fontWeight": 700,
+        "fontStyle": "normal",
+        "textDecoration": "none",
+        "color": "#f08a20",
+        "lineHeight": 1.18,
+        "letterSpacing": 0,
+        "textAlign": "center"
+      }
+    },
+    {
+      "id": "pm",
+      "type": "text",
+      "x": 598,
+      "y": 424,
+      "w": 54,
+      "z": 5,
+      "rotation": 0,
+      "opacity": 1,
+      "groupId": "g-position",
+      "scroll": {
+        "version": 1,
+        "keyframes": [
+          {
+            "at": 0,
+            "x": 0,
+            "y": 0,
+            "rotation": 0,
+            "opacity": 1
+          },
+          {
+            "at": 8,
+            "x": 0,
+            "y": 0,
+            "rotation": 0,
+            "opacity": 1
+          },
+          {
+            "at": 20,
+            "x": 0,
+            "y": 0,
+            "rotation": 0,
+            "opacity": 0
+          }
+        ]
+      },
+      "text": "PM\n50%",
+      "style": {
+        "fontFamily": "Noto Sans KR",
+        "fontSize": 11,
+        "fontWeight": 700,
+        "fontStyle": "normal",
+        "textDecoration": "none",
+        "color": "#c07800",
+        "lineHeight": 1.45,
+        "letterSpacing": 0,
+        "textAlign": "left"
+      }
+    },
+    {
+      "id": "uiux",
+      "type": "text",
+      "x": 329,
+      "y": 446,
+      "w": 114,
+      "z": 6,
+      "rotation": 0,
+      "opacity": 1,
+      "groupId": "g-position",
+      "scroll": {
+        "version": 1,
+        "keyframes": [
+          {
+            "at": 0,
+            "x": 0,
+            "y": 0,
+            "rotation": 0,
+            "opacity": 1
+          },
+          {
+            "at": 8,
+            "x": 0,
+            "y": 0,
+            "rotation": 0,
+            "opacity": 1
+          },
+          {
+            "at": 20,
+            "x": 0,
+            "y": 0,
+            "rotation": 0,
+            "opacity": 0
+          }
+        ]
+      },
+      "text": "UI/UX Planning\n40%",
+      "style": {
+        "fontFamily": "Noto Sans KR",
+        "fontSize": 11,
+        "fontWeight": 700,
+        "fontStyle": "normal",
+        "textDecoration": "none",
+        "color": "#c06010",
+        "lineHeight": 1.45,
+        "letterSpacing": 0,
+        "textAlign": "right"
+      }
+    },
+    {
+      "id": "gui",
+      "type": "text",
+      "x": 449,
+      "y": 331,
+      "w": 102,
+      "z": 7,
+      "rotation": 0,
+      "opacity": 1,
+      "groupId": "g-position",
+      "scroll": {
+        "version": 1,
+        "keyframes": [
+          {
+            "at": 0,
+            "x": 0,
+            "y": 0,
+            "rotation": 0,
+            "opacity": 1
+          },
+          {
+            "at": 8,
+            "x": 0,
+            "y": 0,
+            "rotation": 0,
+            "opacity": 1
+          },
+          {
+            "at": 20,
+            "x": 0,
+            "y": 0,
+            "rotation": 0,
+            "opacity": 0
+          }
+        ]
+      },
+      "text": "GUI Design\n10%",
+      "style": {
+        "fontFamily": "Noto Sans KR",
+        "fontSize": 11,
+        "fontWeight": 700,
+        "fontStyle": "normal",
+        "textDecoration": "none",
+        "color": "#906600",
+        "lineHeight": 1.45,
+        "letterSpacing": 0,
+        "textAlign": "center"
+      }
+    },
+    {
+      "id": "greeting-tail",
+      "type": "text",
+      "x": 646,
+      "y": 398,
+      "w": 250,
+      "z": 8,
+      "rotation": 0,
+      "opacity": 1,
+      "groupId": "g-greeting",
+      "scroll": {
+        "version": 1,
+        "keyframes": [
+          {
+            "at": 0,
+            "x": 0,
+            "y": 0,
+            "rotation": 0,
+            "opacity": 1
+          },
+          {
+            "at": 8,
+            "x": 0,
+            "y": 0,
+            "rotation": 0,
+            "opacity": 1
+          },
+          {
+            "at": 20,
+            "x": 0,
+            "y": 0,
+            "rotation": 0,
+            "opacity": 0
+          }
+        ]
+      },
+      "text": "입니다.",
+      "style": {
+        "fontFamily": "Noto Sans KR",
+        "fontSize": 72,
+        "fontWeight": 900,
+        "fontStyle": "normal",
+        "textDecoration": "none",
+        "color": "#111111",
+        "lineHeight": 1.18,
+        "letterSpacing": -2.16,
+        "textAlign": "left"
+      }
+    },
+    {
+      "id": "work-1",
+      "type": "text",
+      "x": 115,
+      "y": 287,
+      "w": 1050,
+      "z": 9,
+      "rotation": 0,
+      "opacity": 0,
+      "groupId": "g-work",
+      "scroll": {
+        "version": 1,
+        "keyframes": [
+          {
+            "at": 0,
+            "x": 0,
+            "y": 30,
+            "rotation": 0,
+            "opacity": 0
+          },
+          {
+            "at": 10,
+            "x": 0,
+            "y": 30,
+            "rotation": 0,
+            "opacity": 0
+          },
+          {
+            "at": 25,
+            "x": 0,
+            "y": 0,
+            "rotation": 0,
+            "opacity": 1
+          },
+          {
+            "at": 48,
+            "x": 0,
+            "y": 0,
+            "rotation": 0,
+            "opacity": 1
+          },
+          {
+            "at": 58,
+            "x": 0,
+            "y": 0,
+            "rotation": 0,
+            "opacity": 0
+          }
+        ]
+      },
+      "text": "제가 주로 해왔던 작업을",
+      "style": {
+        "fontFamily": "Noto Sans KR",
+        "fontSize": 72,
+        "fontWeight": 900,
+        "fontStyle": "normal",
+        "textDecoration": "none",
+        "color": "#111111",
+        "lineHeight": 1.18,
+        "letterSpacing": -2.16,
+        "textAlign": "left"
+      }
+    },
+    {
+      "id": "work-2",
+      "type": "text",
+      "x": 115,
+      "y": 379,
+      "w": 1050,
+      "z": 10,
+      "rotation": 0,
+      "opacity": 0,
+      "groupId": "g-work",
+      "scroll": {
+        "version": 1,
+        "keyframes": [
+          {
+            "at": 0,
+            "x": 0,
+            "y": 30,
+            "rotation": 0,
+            "opacity": 0
+          },
+          {
+            "at": 16,
+            "x": 0,
+            "y": 30,
+            "rotation": 0,
+            "opacity": 0
+          },
+          {
+            "at": 28,
+            "x": 0,
+            "y": 0,
+            "rotation": 0,
+            "opacity": 1
+          },
+          {
+            "at": 48,
+            "x": 0,
+            "y": 0,
+            "rotation": 0,
+            "opacity": 1
+          },
+          {
+            "at": 58,
+            "x": 0,
+            "y": 0,
+            "rotation": 0,
+            "opacity": 0
+          }
+        ]
+      },
+      "text": "나열해 봤습니다.",
+      "style": {
+        "fontFamily": "Noto Sans KR",
+        "fontSize": 72,
+        "fontWeight": 900,
+        "fontStyle": "normal",
+        "textDecoration": "none",
+        "color": "#111111",
+        "lineHeight": 1.18,
+        "letterSpacing": -2.16,
+        "textAlign": "left"
+      }
+    },
+    {
+      "id": "quote-1",
+      "type": "text",
+      "x": 115,
+      "y": 244,
+      "w": 1050,
+      "z": 11,
+      "rotation": 0,
+      "opacity": 0,
+      "groupId": "g-quote",
+      "scroll": {
+        "version": 1,
+        "keyframes": [
+          {
+            "at": 0,
+            "x": 0,
+            "y": 30,
+            "rotation": 0,
+            "opacity": 0
+          },
+          {
+            "at": 54,
+            "x": 0,
+            "y": 30,
+            "rotation": 0,
+            "opacity": 0
+          },
+          {
+            "at": 66,
+            "x": 0,
+            "y": 0,
+            "rotation": 0,
+            "opacity": 1
+          }
+        ]
+      },
+      "text": "\"우리(=회사)가",
+      "style": {
+        "fontFamily": "Noto Sans KR",
+        "fontSize": 72,
+        "fontWeight": 900,
+        "fontStyle": "normal",
+        "textDecoration": "none",
+        "color": "#fe9500",
+        "lineHeight": 1.18,
+        "letterSpacing": -2.16,
+        "textAlign": "left"
+      }
+    },
+    {
+      "id": "quote-2",
+      "type": "text",
+      "x": 115,
+      "y": 336,
+      "w": 1050,
+      "z": 12,
+      "rotation": 0,
+      "opacity": 0,
+      "groupId": "g-quote",
+      "scroll": {
+        "version": 1,
+        "keyframes": [
+          {
+            "at": 0,
+            "x": 0,
+            "y": 30,
+            "rotation": 0,
+            "opacity": 0
+          },
+          {
+            "at": 60,
+            "x": 0,
+            "y": 30,
+            "rotation": 0,
+            "opacity": 0
+          },
+          {
+            "at": 72,
+            "x": 0,
+            "y": 0,
+            "rotation": 0,
+            "opacity": 1
+          }
+        ]
+      },
+      "text": "써먹을 만한 능력이 있나?!\"",
+      "style": {
+        "fontFamily": "Noto Sans KR",
+        "fontSize": 72,
+        "fontWeight": 900,
+        "fontStyle": "normal",
+        "textDecoration": "none",
+        "color": "#111111",
+        "lineHeight": 1.18,
+        "letterSpacing": -2.16,
+        "textAlign": "left"
+      }
+    },
+    {
+      "id": "quote-3",
+      "type": "text",
+      "x": 115,
+      "y": 428,
+      "w": 1050,
+      "z": 13,
+      "rotation": 0,
+      "opacity": 0,
+      "groupId": "g-quote",
+      "scroll": {
+        "version": 1,
+        "keyframes": [
+          {
+            "at": 0,
+            "x": 0,
+            "y": 30,
+            "rotation": 0,
+            "opacity": 0
+          },
+          {
+            "at": 64,
+            "x": 0,
+            "y": 30,
+            "rotation": 0,
+            "opacity": 0
+          },
+          {
+            "at": 76,
+            "x": 0,
+            "y": 0,
+            "rotation": 0,
+            "opacity": 1
+          }
+        ]
+      },
+      "text": "싶은게 있었으면 좋겠군요.",
+      "style": {
+        "fontFamily": "Noto Sans KR",
+        "fontSize": 72,
+        "fontWeight": 900,
+        "fontStyle": "normal",
+        "textDecoration": "none",
+        "color": "#111111",
+        "lineHeight": 1.18,
+        "letterSpacing": -2.16,
+        "textAlign": "left"
+      }
+    }
+  ],
+  "groups": [
+    {
+      "id": "g-greeting",
+      "name": "01 · 인사",
+      "parentId": null,
+      "memberIds": [
+        "greeting",
+        "name",
+        "greeting-tail"
+      ],
+      "color": "#7281ae"
+    },
+    {
+      "id": "g-position",
+      "name": "Position 차트",
+      "parentId": "g-greeting",
+      "memberIds": [
+        "position-ring",
+        "position-title",
+        "pm",
+        "uiux",
+        "gui"
+      ],
+      "color": "#c28343"
+    },
+    {
+      "id": "g-work",
+      "name": "02 · 작업 소개",
+      "parentId": null,
+      "memberIds": [
+        "work-1",
+        "work-2"
+      ],
+      "color": "#6b9b8d"
+    },
+    {
+      "id": "g-quote",
+      "name": "03 · 인용구",
+      "parentId": null,
+      "memberIds": [
+        "quote-1",
+        "quote-2",
+        "quote-3"
+      ],
+      "color": "#d48f57"
+    }
+  ]
+}
