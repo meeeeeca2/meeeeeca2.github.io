@@ -288,9 +288,8 @@ async function initExportedIntro() {
   section.classList.add('has-intro-scene');
   document.getElementById('siteHeader').classList.add('intro-scene-header');
   view.hidden = false;
-  const cards = document.getElementById('cards');
-  cards.style.removeProperty('transform');
-  cards.style.removeProperty('opacity');
+  // 섹션 높이가 바뀌었으므로 카드 peek 위치를 새 높이 기준으로 다시 계산
+  window.dispatchEvent(new Event('scroll'));
 
   const sticky = document.getElementById('introSticky');
   const cue = document.getElementById('introCue');
@@ -355,7 +354,7 @@ function initCardsParallax() {
   const cardsSection = document.getElementById('cards');
 
   function update() {
-    if (introSection.classList.contains('has-intro-scene')) return;
+    // 에디터 장면(has-intro-scene)에서도 동일하게 peek 적용 (2026-12-13 복구)
     const vh          = window.innerHeight;
     const introTop    = introSection.offsetTop;
     const introH      = introSection.offsetHeight;   // 280vh
@@ -418,7 +417,7 @@ async function loadAndRenderCards() {
         revealObserver.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+  }, { threshold: 0, rootMargin: '0px' }); // 첫 화면 하단에 살짝 걸친(peek) 카드도 바로 보이도록 (2026-12-13)
 
   for (let i = 0; i < allCards.length; i++) {
     const cardEl = await buildCardElement(allCards[i], i);
