@@ -9,7 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="vendor/highlight-github-dark.css">
   <link rel="stylesheet" href="intro/scene.css">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 
@@ -115,6 +115,8 @@
   </section>
 
   <!-- ───────────── CARDS ───────────── -->
+  <!-- cards-pin: 인트로 스크롤 동안 카드 윗부분을 화면 하단에 고정(sticky)하는 래퍼 -->
+  <div class="cards-pin" id="cardsPin">
   <section id="cards" class="cards-section">
     <div class="cards-section-inner">
       <div class="cards-grid" id="cardsGrid">
@@ -125,6 +127,7 @@
       </div>
     </div>
   </section>
+  </div>
 
   <!-- ───────────── 카드 상세 팝업 ───────────── -->
   <div id="cardPopup" class="popup" role="dialog" aria-modal="true" aria-label="포트폴리오 상세">
@@ -180,6 +183,6 @@
   <script src="vendor/highlight.min.js"></script>
   <script src="render-shared.js"></script>
   <script src="intro/scene-renderer.js"></script>
-  <script src="script.js?v=11"></script>
+  <script src="script.js?v=12"></script>
 </body>
 </html>

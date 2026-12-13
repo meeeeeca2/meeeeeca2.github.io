@@ -157,7 +157,8 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 }
 
 .has-intro-scene .intro-cue {
-  bottom: 16px;
+  /* 첫 화면 하단에 카드가 peek 되는 높이(15%) 바로 위에 둬 카드와 겹치지 않게 (2026-12-13) */
+  bottom: calc(15% + 20px);
   padding: 6px 12px;
   border-radius: 16px;
   background: rgb(17 20 24 / 88%);
@@ -412,11 +413,57 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 /* ─────────────────────────────────────────
    카드 섹션
 ───────────────────────────────────────── */
-.cards-section {
+/* 카드 peek (2026-12-13 재구현)
+   인트로 스크롤 구간(--pin-d) 동안 카드 섹션을 position: sticky 로 화면 85% 지점에 고정한다.
+   고정은 브라우저 스크롤이 직접 처리하므로 JS 로 transform 을 매 프레임 되돌리던
+   예전 방식의 위아래 떨림이 없다. 85% → 60% 로 올라오는 작은 움직임과 투명도만
+   스크롤 타임라인 애니메이션(미지원 브라우저는 JS)으로 준다. */
+.cards-pin {
+  --pin-d: 180vh;        /* 기본 인트로: 280vh - 100vh */
+  --pin-top: 85vh;
+  --pin-rise: -25vh;
   position: relative;
   z-index: 10;
+  margin-top: calc(-1 * var(--pin-d) - (100vh - var(--pin-top)));
+  pointer-events: none;   /* 인트로 위로 겹친 빈 영역은 클릭 통과 */
+}
+/* sticky 가 움직일 공간. padding 은 sticky 범위(content box)에 안 잡혀서 요소로 둔다 */
+.cards-pin::after {
+  content: '';
+  display: block;
+  height: var(--pin-d);
+}
+.intro-section.has-intro-scene ~ .cards-pin {
+  --pin-d: 0px;
+  --pin-top: 85dvh;
+  --pin-rise: -25dvh;
+  margin-top: calc(-1 * var(--pin-d) - (100dvh - var(--pin-top)));
+}
+.intro-section.has-intro-scene.intro-scene-animated ~ .cards-pin {
+  --pin-d: var(--intro-scroll-distance);
+}
+
+.cards-section {
+  position: sticky;
+  top: var(--pin-top);
+  pointer-events: auto;
   background: transparent;               /* 검은 배경 제거 → 인트로와 통일감 */
   will-change: transform, opacity;
+}
+
+@keyframes cardsRise {
+  from { transform: translateY(0);               opacity: 0.3; }
+  to   { transform: translateY(var(--pin-rise)); opacity: 1; }
+}
+@supports (animation-timeline: scroll()) {
+  .cards-section {
+    animation: cardsRise ease-in-out both;
+    animation-timeline: scroll(root);
+    animation-range: 0px var(--pin-d);
+  }
+  .intro-section.has-intro-scene:not(.intro-scene-animated) ~ .cards-pin .cards-section {
+    animation: none;
+  }
 }
 
 .cards-section-inner {

@@ -288,8 +288,8 @@ async function initExportedIntro() {
   section.classList.add('has-intro-scene');
   document.getElementById('siteHeader').classList.add('intro-scene-header');
   view.hidden = false;
-  // 섹션 높이가 바뀌었으므로 카드 peek 위치를 새 높이 기준으로 다시 계산
-  window.dispatchEvent(new Event('scroll'));
+  // 섹션 높이가 바뀌었으므로 카드 peek(JS 대체 경로) 다시 계산
+  window.dispatchEvent(new Event('intro-layout-change'));
 
   const sticky = document.getElementById('introSticky');
   const cue = document.getElementById('introCue');
@@ -350,45 +350,30 @@ function clamp01(v) { return Math.max(0, Math.min(1, v)); }
    ─ 인트로 후(soft-landing): transform 을 0으로 서서히 돌리며 자연 스크롤 연결
 ───────────────────────────────────────── */
 function initCardsParallax() {
-  const introSection = document.getElementById('intro');
+  // 고정(pin)은 CSS sticky(.cards-pin)가 처리한다. 85%→60% 상승·투명도는
+  // CSS 스크롤 타임라인이 처리하고, 미지원 브라우저에서만 아래 JS 가 대신한다.
+  if (CSS.supports('animation-timeline: scroll()')) return;
+  const pin = document.getElementById('cardsPin');
   const cardsSection = document.getElementById('cards');
+  let pending = false;
 
   function update() {
-    // 에디터 장면(has-intro-scene)에서도 동일하게 peek 적용 (2026-12-13 복구)
-    const vh          = window.innerHeight;
-    const introTop    = introSection.offsetTop;
-    const introH      = introSection.offsetHeight;   // 280vh
-    const introUsable = introH - vh;                 // scroll range of intro
-    const cardsDocY   = introTop + introH;            // absolute doc-Y of cards top
-    const scrollY     = window.scrollY;
-    const progress    = clamp01((scrollY - introTop) / introUsable);
-
-    // 뷰포트 기준 카드 상단 목표 위치: 85vh → 60vh (progress 0 → 1)
-    const targetVY = (0.85 - ss(progress) * 0.25) * vh;
-
-    let translateY, opacity;
-
-    if (scrollY <= introTop + introUsable) {
-      // ── 인트로 진행 중: 카드를 targetVY에 핀 ──
-      // viewport_Y = cardsDocY + translateY − scrollY = targetVY
-      // ∴ translateY = targetVY + scrollY − cardsDocY
-      translateY = targetVY + scrollY - cardsDocY;
-      opacity    = 0.3 + ss(progress) * 0.7;         // 0.30 → 1.00
-    } else {
-      // ── 인트로 종료 후: 고정 오프셋 유지 → 슬라이드 텍스트와 함께 자연 스크롤 ──
-      // progress=1 시점의 translateY = (0.60*vh) − vh = −0.40*vh (baseTY)
-      // translateY 를 고정하면 카드가 문서 흐름과 동일한 속도로 스크롤되어
-      // 슬라이드3 텍스트와의 간격이 자연스럽게 유지됨.
-      translateY = (0.60 * vh) - vh;                 // ≈ −0.40*vh (고정)
-      opacity    = 1;
-    }
-
-    cardsSection.style.transform = `translateY(${Math.round(translateY)}px)`;
-    cardsSection.style.opacity   = String(opacity);
+    pending = false;
+    const range = parseFloat(getComputedStyle(pin, '::after').height) || 0;   // --pin-d (px)
+    const p = range > 0 ? ss(clamp01(window.scrollY / range)) : 1;
+    const rise = 0.25 * window.innerHeight;
+    cardsSection.style.transform = `translateY(${(-rise * p).toFixed(1)}px)`;
+    cardsSection.style.opacity   = String(0.3 + 0.7 * p);
   }
-
-  window.addEventListener('scroll', update, { passive: true });
-  requestAnimationFrame(update);
+  function schedule() {
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(update);
+  }
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule);
+  window.addEventListener('intro-layout-change', schedule);
+  schedule();
 }
 
 /* ─────────────────────────────────────────
