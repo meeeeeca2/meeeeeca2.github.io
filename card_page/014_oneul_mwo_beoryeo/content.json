@@ -1,0 +1,404 @@
+{
+  "version": 1,
+  "meta": {
+    "title": "오늘 뭐 버려? — 쓰레기 버리는 날을 홈 화면에 붙이다",
+    "tags": [
+      "기획",
+      "UX",
+      "iOS",
+      "바이브코딩"
+    ],
+    "description": "제주 클린하우스 요일제를 홈 화면 위젯 한 칸으로 해결한 1인 앱",
+    "thumb": "images/widget.jpg",
+    "cover": "",
+    "fullWidth": false,
+    "coverPos": 50
+  },
+  "blocks": [
+    {
+      "id": "brtvet0hy8y8",
+      "type": "img",
+      "src": "images/widget.jpg",
+      "caption": "홈 화면 위젯 한 칸이 이 앱의 전부다.",
+      "w": 6,
+      "align": "center",
+      "text": "홈 화면 위젯 한 칸이 이 앱의 전부다.",
+      "nw": 876,
+      "nh": 772
+    },
+    {
+      "id": "bmgk940dsj6g",
+      "type": "h1",
+      "text": "오늘 뭐 버려?"
+    },
+    {
+      "id": "b15y7owfmlr6",
+      "type": "callout",
+      "emoji": "💡",
+      "text": "\"지금 이 시간, 내가 버릴 수 있는 쓰레기가 뭐지?\" 이 질문 하나에만 답하는 앱이다."
+    },
+    {
+      "id": "bsn3adatqcl2",
+      "type": "quote",
+      "text": "<b>제품 개요</b><br>제주시와 서귀포시의 클린하우스 요일제를 홈 화면 위젯으로 보여 주는 iPhone·iPad 앱. 회원가입도 서버도 없이, 오늘 내놓을 수 있는 품목을 위젯 한 칸에서 바로 확인한다. 2026년 11월 30일 대한민국 App Store에 무료로 출시했다."
+    },
+    {
+      "id": "byqpt6c5zw9b",
+      "type": "divider"
+    },
+    {
+      "id": "boctdj6q2ts0",
+      "type": "h2",
+      "text": "1. 문제: 제주에서는 요일만 봐서는 틀린다"
+    },
+    {
+      "id": "btrf2mh2vq9e",
+      "type": "p",
+      "text": "제주는 집 앞이 아니라 동네 클린하우스에 쓰레기를 가져가야 하고, 재활용품은 요일마다 받는 종류가 다르다. 제주살이를 하면서 오늘이 뭘 버리는 날인지 자꾸 까먹었다. 앱을 열지 않고 홈 화면에서 바로 보이면 좋겠다는 생각이 출발점이었다. 직접 살아 보니 헷갈리는 지점도 생각보다 많았다."
+    },
+    {
+      "id": "bihvvuigx6ha",
+      "type": "ul",
+      "items": [
+        {
+          "text": "배출 시간은 오후 3시부터 다음 날 새벽 4시까지다. 자정이 넘으면 달력은 토요일인데, 버릴 수 있는 건 아직 금요일 품목이다.",
+          "level": 0
+        },
+        {
+          "text": "제주시와 서귀포시 규칙이 같지 않다. 제주시는 투명페트병을 따로 받고, 서귀포시 공식 표에는 플라스틱만 있다.",
+          "level": 0
+        },
+        {
+          "text": "육지용 분리수거 앱은 문 앞 수거를 전제로 만들어져 제주 규칙과 맞지 않는다.",
+          "level": 0
+        },
+        {
+          "text": "요일제 폐지와 상시 배출이 논의 중이라 규칙 자체가 바뀔 수 있다.",
+          "level": 0
+        }
+      ]
+    },
+    {
+      "id": "bqwtkx5wi468",
+      "type": "p",
+      "text": "주간표를 외우거나 시청 홈페이지를 여는 건 답이 아니었다. 확인하는 데 1초도 안 걸려야 했다."
+    },
+    {
+      "id": "bb85bui38ser",
+      "type": "divider"
+    },
+    {
+      "id": "bal0psyjyxgy",
+      "type": "h2",
+      "text": "2. 내 역할"
+    },
+    {
+      "id": "bek0vurijoae",
+      "type": "ul",
+      "items": [
+        {
+          "text": "문제 정의, 서비스 기획, 설계서 작성",
+          "level": 0
+        },
+        {
+          "text": "UX 흐름과 GUI 시안, 앱 아이콘",
+          "level": 0
+        },
+        {
+          "text": "AI 코딩 에이전트에게 페이즈별로 구현을 맡기고 결과를 검토하는 지휘 역할",
+          "level": 0
+        },
+        {
+          "text": "App Store 등록, 심사 대응, 출시 후 시청 국민신문고 제안까지",
+          "level": 0
+        }
+      ]
+    },
+    {
+      "id": "bwgfek5aoue0",
+      "type": "callout",
+      "emoji": "🧪",
+      "text": "시작은 손풀기였다. 새 AI 코딩 도구에 익숙해지려고 만든 첫 Swift 프로젝트였고, 개발자 등록비가 부담돼 처음엔 GitHub 공개로만 둘 생각이었다. 몇 달 뒤 개발자 등록을 하고 처음 제출한 앱이 그대로 심사를 통과했다."
+    },
+    {
+      "id": "bgcgdpbyhy8n",
+      "type": "divider"
+    },
+    {
+      "id": "b44f5cmh9wls",
+      "type": "h2",
+      "text": "3. 핵심 결정"
+    },
+    {
+      "id": "bb69twqlf22v",
+      "type": "h3",
+      "text": "위젯이 제품이고, 앱은 설정 화면이다"
+    },
+    {
+      "id": "b58axklvw3oq",
+      "type": "p",
+      "text": "매일 여는 앱이 아니라 홈 화면 한 칸이 제품이라고 정했다. 작은 위젯은 오늘 품목, 중간 위젯은 배출 시간과 매일 품목, 큰 위젯은 이번 주 일정까지 보여 준다."
+    },
+    {
+      "id": "bkhil7c34waq",
+      "type": "h3",
+      "text": "하루는 자정이 아니라 새벽 4시에 바뀐다"
+    },
+    {
+      "id": "bak2t27w6e90",
+      "type": "p",
+      "text": "배출일 계산을 한 곳(일정 엔진)에 모으고, 한국 시각 새벽 4시를 기준으로 날짜를 넘긴다. 토요일 새벽 3시에는 금요일 품목을 보여 준다."
+    },
+    {
+      "id": "b1x3xedjunyv",
+      "type": "h3",
+      "text": "두 도시를 따로 다룬다"
+    },
+    {
+      "id": "bt7xnvwvdt3g",
+      "type": "p",
+      "text": "위젯마다 도시를 따로 고를 수 있게 했다. 서귀포에 살면서 제주시를 오가는 사람도 위젯 두 개로 해결된다. 공식 표에 없는 품목은 추측해서 넣지 않았다."
+    },
+    {
+      "id": "bznce073y8h6",
+      "type": "h3",
+      "text": "바뀔 규칙에 대비한다"
+    },
+    {
+      "id": "bx4ovaanodtm",
+      "type": "p",
+      "text": "일정은 앱 안의 데이터 파일 하나로 관리한다. 정책이 바뀌면 그 파일만 고치면 된다."
+    },
+    {
+      "id": "b0phineueovz",
+      "type": "h3",
+      "text": "하지 않을 일을 먼저 적었다"
+    },
+    {
+      "id": "bp4a7gyprm2h",
+      "type": "p",
+      "text": "지도, 가까운 함 찾기, 계정, 포인트, 분리배출 백과사전은 모두 뺐다. 질문 하나에 빨리 답하는 데 방해가 되기 때문이다."
+    },
+    {
+      "id": "by9izulrbd3w",
+      "type": "quote",
+      "text": "색만으로 품목을 구분하지 않는다. 도형과 한글 라벨, 아이콘을 함께 쓰고 Dynamic Type과 한국어 VoiceOver를 지원한다."
+    },
+    {
+      "id": "bsk9di1aajbo",
+      "type": "divider"
+    },
+    {
+      "id": "b3tt8l57m93e",
+      "type": "h2",
+      "text": "4. 과정"
+    },
+    {
+      "id": "bjzqffzgwp55",
+      "type": "p",
+      "text": "설계서를 먼저 꼼꼼히 쓴 덕에 구현은 빨랐다. 에이전트에게 넘길 때마다 \"이번 페이즈에서 무엇이 보이면 끝인가\"를 함께 적었고, 시뮬레이터에서 확인한 뒤에만 다음 페이즈로 넘어갔다."
+    },
+    {
+      "id": "bcqxkqhm5l8h",
+      "type": "ol",
+      "items": [
+        {
+          "text": "설계서 작성: 문제, 목표, 하지 않을 일, 화면별 정보 우선순위, 알림 문구까지 한 문서에 정리 (2026년 8월 13일 승인)",
+          "level": 0
+        },
+        {
+          "text": "페이즈 1~6 구현: 뼈대 → 일정 엔진 → 오늘·이번 주 화면 → 위젯 → 알림 → 온보딩 순으로 나눠 맡기고, 페이즈마다 확인 후 다음으로. 설계서를 승인한 다음 날(8월 14일) 아침에 시작해 <b>여섯 페이즈를 하루 만에</b> 마쳤다. 일정 엔진에는 단위 테스트 25개를 먼저 붙였다.",
+          "level": 0
+        },
+        {
+          "text": "실사용 다듬기: 직접 기기에 깔아 쓰면서 위젯 크기, 사진 카드, 상세 시트를 손봄",
+          "level": 0
+        },
+        {
+          "text": "출시: TestFlight 테스트 후 App Store 제출, 11월 30일 출시. 1.2에서 일부 iPhone의 회색 위젯 문제를 고침",
+          "level": 0
+        }
+      ]
+    },
+    {
+      "id": "bsuyu915cwfo",
+      "type": "columns",
+      "items": [
+        {
+          "w": 5,
+          "blocks": [
+            {
+              "id": "bp6gbrph7yiv",
+              "type": "img",
+              "src": "images/today.jpg",
+              "caption": "오늘 화면",
+              "w": 16,
+              "align": "center",
+              "text": "오늘 화면",
+              "nw": 924,
+              "nh": 2000
+            }
+          ],
+          "userSized": true
+        },
+        {
+          "w": 5,
+          "blocks": [
+            {
+              "id": "bz054h18llsy",
+              "type": "img",
+              "src": "images/notify.jpg",
+              "caption": "배출 알림",
+              "w": 16,
+              "align": "center",
+              "text": "배출 알림",
+              "nw": 924,
+              "nh": 2000
+            }
+          ],
+          "userSized": true
+        }
+      ]
+    },
+    {
+      "id": "bzwq07bzsd2d",
+      "type": "divider"
+    },
+    {
+      "id": "b7zxlvsn1q02",
+      "type": "h2",
+      "text": "5. 결과와 다음"
+    },
+    {
+      "id": "bv3hjomhiw8m",
+      "type": "ul",
+      "items": [
+        {
+          "text": "2026년 11월 30일 대한민국 App Store 무료 출시 (라이프스타일, 로그인·데이터 수집 없음)",
+          "level": 0
+        },
+        {
+          "text": "제주시와 서귀포시에 국민신문고로 앱 소개 제안 접수 (2026년 12월)",
+          "level": 0
+        },
+        {
+          "text": "다음: 요일제 정책이 바뀌면 데이터만 바꿔 바로 대응",
+          "level": 0
+        }
+      ]
+    },
+    {
+      "id": "bcjpw2wxfgpu",
+      "type": "callout",
+      "emoji": "🗑️",
+      "text": "매일 쓰는 불편은 작게 풀수록 오래 쓰인다. 이 앱은 기능을 더하는 대신 하지 않을 일을 지키는 데 공을 들였다."
+    },
+    {
+      "id": "bu4c6681t48y",
+      "type": "h3",
+      "text": "App Store에 올린 화면"
+    },
+    {
+      "id": "b0u5a13typx9",
+      "type": "p",
+      "text": "스토어 스크린샷도 위젯과 같은 원칙으로 골랐다. 오늘 버릴 품목과 남은 시간, 그리고 이번 주 일정. 이 두 장면이면 앱이 하는 일을 다 설명할 수 있다."
+    },
+    {
+      "id": "bb4m2t7cci9f",
+      "type": "columns",
+      "align": "center",
+      "items": [
+        {
+          "w": 5,
+          "userSized": true,
+          "blocks": [
+            {
+              "id": "bp0m0jr6tngh",
+              "type": "img",
+              "src": "images/store-iphone-today.jpg",
+              "caption": "iPhone · 오늘",
+              "w": 16,
+              "align": "center",
+              "text": "iPhone · 오늘",
+              "nw": 644,
+              "nh": 1400
+            }
+          ]
+        },
+        {
+          "w": 5,
+          "userSized": true,
+          "blocks": [
+            {
+              "id": "baproexizxfc",
+              "type": "img",
+              "src": "images/store-iphone-week.jpg",
+              "caption": "iPhone · 이번 주",
+              "w": 16,
+              "align": "center",
+              "text": "iPhone · 이번 주",
+              "nw": 644,
+              "nh": 1400
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bjueawoyurl1",
+      "type": "columns",
+      "align": "center",
+      "items": [
+        {
+          "w": 7,
+          "userSized": true,
+          "blocks": [
+            {
+              "id": "bfx49v86tj8d",
+              "type": "img",
+              "src": "images/store-ipad-today.jpg",
+              "caption": "iPad · 오늘",
+              "w": 16,
+              "align": "center",
+              "text": "iPad · 오늘",
+              "nw": 1050,
+              "nh": 1400
+            }
+          ]
+        },
+        {
+          "w": 7,
+          "userSized": true,
+          "blocks": [
+            {
+              "id": "b4tcpu6n8wgv",
+              "type": "img",
+              "src": "images/store-ipad-week.jpg",
+              "caption": "iPad · 이번 주",
+              "w": 16,
+              "align": "center",
+              "text": "iPad · 이번 주",
+              "nw": 1050,
+              "nh": 1400
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b4vntikxk5y3",
+      "type": "p",
+      "text": "<a href=\"https://apps.apple.com/kr/app/id6840247855\" target=\"_blank\">App Store에서 보기</a>"
+    },
+    {
+      "id": "bbapp54xda4c",
+      "type": "h3",
+      "text": "돌아보며"
+    },
+    {
+      "id": "bpeuitligg43",
+      "type": "p",
+      "text": "위젯이 주인공이다 보니 앱 화면 디자인에는 상대적으로 덜 신경 썼다. 다음 과제는 앱 화면의 디자인을 위젯 수준으로 끌어올리는 것이다."
+    }
+  ]
+}

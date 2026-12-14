@@ -58,6 +58,68 @@
         "바이브코딩",
         "클로드"
       ]
+    },
+    {
+      "id": "014_oneul_mwo_beoryeo",
+      "title": "오늘 뭐 버려? — 쓰레기 버리는 날을 홈 화면에 붙이다",
+      "type": "M",
+      "thumb": "images/widget.jpg",
+      "tags": [
+        "기획",
+        "UX",
+        "iOS",
+        "바이브코딩"
+      ],
+      "description": "제주 클린하우스 요일제를 홈 화면 위젯 한 칸으로 해결한 1인 앱"
+    },
+    {
+      "id": "015_data_ux",
+      "title": "감이 아니라 데이터로 고칩니다",
+      "type": "M",
+      "tags": [
+        "UX 기획",
+        "데이터 분석",
+        "커머스"
+      ],
+      "description": "이탈률과 히트맵으로 문제를 찾고 화면을 고친 두 사례"
+    },
+    {
+      "id": "016_hestia",
+      "title": "Hestia — 인터넷 없이 내 맥에서 도는 AI 에이전트",
+      "type": "M",
+      "tags": [
+        "기획",
+        "바이브코딩",
+        "로컬 AI",
+        "macOS"
+      ],
+      "description": "오픈소스 에이전트에서 출발해, 다른 서비스 없이 혼자 도는 맥 앱으로 키운 프로젝트",
+      "thumb": "images/chat.jpg"
+    },
+    {
+      "id": "017_media_downloader",
+      "title": "Media Downloader — 혼자 쓰던 도구를 공증 받은 맥 앱으로",
+      "type": "M",
+      "tags": [
+        "바이브코딩",
+        "macOS",
+        "배포"
+      ],
+      "description": "자연어만으로 만든 웹 도구를 설치하고 업데이트되는 맥 앱으로 키운 프로젝트",
+      "thumb": "images/save-mode.jpg"
+    },
+    {
+      "id": "019_livetrans",
+      "title": "LiveTrans — 들리는 말을 화면 위 자막으로, 내 맥 안에서만",
+      "type": "M",
+      "tags": [
+        "바이브코딩",
+        "macOS",
+        "Swift",
+        "로컬 AI"
+      ],
+      "description": "영상 소리나 마이크 소리를 실시간 번역 자막으로 띄우는 완전 로컬 메뉴바 앱",
+      "thumb": "images/caption-video.jpg"
     }
   ]
 }

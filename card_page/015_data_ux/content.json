@@ -1,0 +1,183 @@
+{
+  "version": 1,
+  "meta": {
+    "title": "감이 아니라 데이터로 고칩니다",
+    "tags": [
+      "UX 기획",
+      "데이터 분석",
+      "커머스"
+    ],
+    "description": "이탈률과 히트맵으로 문제를 찾고 화면을 고친 두 사례",
+    "thumb": "",
+    "cover": "",
+    "fullWidth": false,
+    "coverPos": 50
+  },
+  "blocks": [
+    {
+      "id": "bc3nt8hrhz7s",
+      "type": "h1",
+      "text": "감이 아니라 데이터로 고칩니다"
+    },
+    {
+      "id": "buj0u86afarb",
+      "type": "callout",
+      "emoji": "📊",
+      "text": "기획의 설득력은 숫자에서 나온다. GA와 히트맵, 데이터사이언스팀과의 협업으로 문제를 진단하고 화면을 고친 두 사례다."
+    },
+    {
+      "id": "bl1g47vyrbfz",
+      "type": "divider"
+    },
+    {
+      "id": "bgns09m453x2",
+      "type": "h2",
+      "text": "사례 1. 공부서점 — 상세 화면에서 92.8%가 나가고 있었다"
+    },
+    {
+      "id": "bjmuvwu9pz3l",
+      "type": "p",
+      "text": "<b>에스티유니타스 · UI/UX 기획 · 2020.04 ~ 2020.10 · 기여도 50%</b>"
+    },
+    {
+      "id": "b8pg8iebnex8",
+      "type": "h3",
+      "text": "문제"
+    },
+    {
+      "id": "buvwad3woquo",
+      "type": "p",
+      "text": "GA로 이탈률을 살펴보니, 메인을 거쳐 상품 상세로 들어온 사용자는 <b>32.9%</b>가 이탈했지만 상품 상세로 바로 들어온 사용자는 <b>92.8%</b>가 이탈했다. 같은 화면인데 들어온 길에 따라 결과가 세 배 가까이 달랐다. 상세로 바로 들어온 사람에게 이 화면이 첫 화면 역할을 못 하고 있다는 신호였다."
+    },
+    {
+      "id": "btegng8q80y7",
+      "type": "h3",
+      "text": "진단"
+    },
+    {
+      "id": "bz9g8tntf8z2",
+      "type": "p",
+      "text": "데이터사이언스팀과 함께 원인을 나눠 보니 세 가지가 겹쳐 있었다."
+    },
+    {
+      "id": "bng0em57x2iu",
+      "type": "ul",
+      "items": [
+        {
+          "text": "사이트 속도",
+          "level": 0
+        },
+        {
+          "text": "지나치게 긴 페이지",
+          "level": 0
+        },
+        {
+          "text": "맞지 않는 추천 콘텐츠",
+          "level": 0
+        }
+      ]
+    },
+    {
+      "id": "bizsovv78yt6",
+      "type": "h3",
+      "text": "한 일"
+    },
+    {
+      "id": "b86lnwhh9g5s",
+      "type": "ul",
+      "items": [
+        {
+          "text": "상품 상세 화면 리뉴얼",
+          "level": 0
+        },
+        {
+          "text": "'BOOK HISTORY' 시스템 개선",
+          "level": 0
+        },
+        {
+          "text": "공부서점 전반의 UI/UX 개선, 서비스 흐름 설계와 QA",
+          "level": 0
+        }
+      ]
+    },
+    {
+      "id": "bkgapdn53oo4",
+      "type": "divider"
+    },
+    {
+      "id": "b8rw27w2mpqn",
+      "type": "h2",
+      "text": "사례 2. 인스비즈몰 — B2B 사용자는 로그인부터 달랐다"
+    },
+    {
+      "id": "bdb958ymay4w",
+      "type": "p",
+      "text": "<b>인스테리어 · UI/UX 기획 · 2020.10 ~ 2021.11 · 기여도 60%</b>"
+    },
+    {
+      "id": "blikptwp46nt",
+      "type": "h3",
+      "text": "문제"
+    },
+    {
+      "id": "b9wzkqp26l65",
+      "type": "p",
+      "text": "히트맵으로 사용자의 로그인 패턴을 분석하자, 일반 소비자 쇼핑몰과 다른 B2B 서비스 특유의 사용 환경 때문에 로그인 단계에 페인포인트가 있다는 게 보였다."
+    },
+    {
+      "id": "baxl1eg0a0vc",
+      "type": "h3",
+      "text": "한 일"
+    },
+    {
+      "id": "bwk3g3kwyljq",
+      "type": "ul",
+      "items": [
+        {
+          "text": "데이터를 근거로 로그인 UX 개선",
+          "level": 0
+        },
+        {
+          "text": "메인 화면 개편",
+          "level": 0
+        },
+        {
+          "text": "디자인 시스템 구축과 UI 설계",
+          "level": 0
+        },
+        {
+          "text": "'에디트홈' 반응형 웹 기획 및 릴리즈",
+          "level": 0
+        }
+      ]
+    },
+    {
+      "id": "bbsx8x0azwj7",
+      "type": "h3",
+      "text": "결과"
+    },
+    {
+      "id": "boqzt1q7cjex",
+      "type": "ul",
+      "items": [
+        {
+          "text": "로그인 UX 개선으로 서비스 이용률 상승, <b>매출 약 3% 상승</b>에 기여",
+          "level": 0
+        },
+        {
+          "text": "메인 화면 개편으로 <b>매출 약 4% 상승</b>에 기여",
+          "level": 0
+        }
+      ]
+    },
+    {
+      "id": "bko3siowt3pv",
+      "type": "divider"
+    },
+    {
+      "id": "bsq5o3prnx1e",
+      "type": "quote",
+      "text": "숫자는 \"어디가 아픈지\"를 알려 주고, 기획은 \"어떻게 고칠지\"를 정한다. 이런 경험으로 데이터를 보는 시각을 넓혀 왔고, 지금도 기획안을 설득하는 도구로 쓰고 있다."
+    }
+  ]
+}
