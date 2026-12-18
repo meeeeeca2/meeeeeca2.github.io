@@ -98,6 +98,18 @@
       "thumb": "images/save-mode.jpg"
     },
     {
+      "id": "018_cocoin_tower",
+      "title": "Cocoin Tower — Unity 프로토타입에서 네이티브 iPhone 게임으로",
+      "type": "M",
+      "thumb": "images/ios-play.jpg",
+      "tags": [
+        "게임 기획",
+        "iOS",
+        "바이브코딩"
+      ],
+      "description": "금화를 튕겨 탑을 쌓는 캐주얼 게임. Unity로 손맛을 확인하고 SwiftUI·RealityKit으로 다시 만들었다"
+    },
+    {
       "id": "019_livetrans",
       "title": "LiveTrans — 들리는 말을 화면 위 자막으로, 내 맥 안에서만",
       "type": "M",
