@@ -203,6 +203,93 @@
       "text": "프로젝트 이름은 처음부터 Cocoin Tower였다. App Store 심사를 통과하는 과정에서 스토어에 올리는 앱 이름만 <b>Flick Tower: 원반 쌓기</b>로 바꿔 출시했다."
     },
     {
+      "id": "bxr5j5tv9l8u",
+      "type": "h3",
+      "text": "App Store에 올린 화면"
+    },
+    {
+      "id": "bm7qjy5w20lm",
+      "type": "columns",
+      "align": "center",
+      "items": [
+        {
+          "w": 5,
+          "userSized": true,
+          "blocks": [
+            {
+              "id": "bd82lv7oxc72",
+              "type": "img",
+              "src": "images/store-01-home.jpg",
+              "caption": "홈",
+              "w": 16,
+              "align": "center",
+              "text": "홈",
+              "nw": 644,
+              "nh": 1400
+            }
+          ]
+        },
+        {
+          "w": 5,
+          "userSized": true,
+          "blocks": [
+            {
+              "id": "b3hdvuici5o6",
+              "type": "img",
+              "src": "images/store-02-gameplay.jpg",
+              "caption": "플레이",
+              "w": 16,
+              "align": "center",
+              "text": "플레이",
+              "nw": 644,
+              "nh": 1400
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bd3xxcjm866e",
+      "type": "columns",
+      "align": "center",
+      "items": [
+        {
+          "w": 5,
+          "userSized": true,
+          "blocks": [
+            {
+              "id": "bzmmsdw948zw",
+              "type": "img",
+              "src": "images/store-03-how-to-play.jpg",
+              "caption": "규칙 안내",
+              "w": 16,
+              "align": "center",
+              "text": "규칙 안내",
+              "nw": 644,
+              "nh": 1400
+            }
+          ]
+        },
+        {
+          "w": 5,
+          "userSized": true,
+          "blocks": [
+            {
+              "id": "bb0s1s1bglqa",
+              "type": "img",
+              "src": "images/store-04-result.jpg",
+              "caption": "신기록",
+              "w": 16,
+              "align": "center",
+              "text": "신기록",
+              "nw": 644,
+              "nh": 1400
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "bvb306rl64v1",
       "type": "p",
       "text": "<a href=\"https://apps.apple.com/kr/app/flick-tower-%EC%9B%90%EB%B0%98-%EC%8C%93%EA%B8%B0/id6837565484\" target=\"_blank\">App Store에서 보기</a>"
