@@ -188,10 +188,19 @@
       "type": "ul",
       "items": [
         {
+          "text": "2026년 12월 18일 App Store 출시 (v1.0)",
+          "level": 0
+        },
+        {
           "text": "게임 규칙, 투척, 랭킹 등록·초기화 흐름 자동 테스트",
           "level": 0
         }
       ]
+    },
+    {
+      "id": "b5fliak187u6",
+      "type": "p",
+      "text": "프로젝트 이름은 처음부터 Cocoin Tower였다. App Store 심사를 통과하는 과정에서 스토어에 올리는 앱 이름만 <b>Flick Tower: 원반 쌓기</b>로 바꿔 출시했다."
     },
     {
       "id": "bvb306rl64v1",
